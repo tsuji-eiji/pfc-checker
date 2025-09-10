@@ -1,0 +1,8 @@
+{
+    "name": "PFC Checker",
+    "short_name": "PFC",
+    "start_url": "/pfc-checker/index.html",
+    "display": "standalone",
+    "background_color": "#ffffff",
+    "theme_color": "#3367D6"
+}

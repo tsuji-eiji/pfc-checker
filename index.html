@@ -6,6 +6,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PFC Checker</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="/pfc-checker/manifest.json">
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/pfc-checker/service-worker.js?v=1.0.0');
+        }
+    </script>
 </head>
 
 <body>
