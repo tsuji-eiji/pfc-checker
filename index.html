@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PFC Checker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <h1>PFC Checker</h1>
+        <form id="ratioForm">
+            <div class="inputs">
+                <div>
+                    <label for="num1">タンパク質(P)</label>
+                    <input type="text" id="num1" required>
+                </div>
+                <div>
+                    <label for="num2">脂質(F)</label>
+                    <input type="text" id="num2" required>
+                </div>
+                <div>
+                    <label for="num3">炭水化物(C)</label>
+                    <input type="text" id="num3" required>
+                </div>
+            </div>
+        </form>
+        <div class="result" id="result" style="display:none;"></div>
+    </div>
+    <script>
+        for (const element of document.querySelectorAll('input[type="text"]')) {
+            element.addEventListener('input', (e) => {
+                const n1 = parseFloat(document.getElementById('num1').value);
+                const n2 = parseFloat(document.getElementById('num2').value);
+                const n3 = parseFloat(document.getElementById('num3').value);
+
+                if (isNaN(n1) || isNaN(n2) || isNaN(n3) || (n1 + n2 + n3) === 0) {
+                    return;
+                }
+
+                // 割合
+                const total = n1 + n2 + n3;
+                const percent1 = ((n1 / total) * 10).toFixed(1);
+                const percent2 = ((n2 / total) * 10).toFixed(1);
+                const percent3 = ((n3 / total) * 10).toFixed(1);
+
+                document.getElementById('result').style.display = 'flex';
+                document.getElementById('result').innerHTML = `
+                <strong>${percent1}</strong><strong>${percent2}</strong><strong>${percent3}</strong>
+            `;
+            });
+
+        }
+    </script>
+</body>
+
+</html>
